@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap">
+    <link rel="stylesheet" href="style.css"> <!-- Link to external stylesheet -->
+</head>
+<body>
+    <div id="container">
+        <div id="image-container"></div> <!-- Container for displaying images -->
+        <div id="text-container">
+            <div id="question">Aditya ❤️ Aditi, will you be my valentine?</div> <!-- Updated question -->
+            <div id="options">
+                <button id="yes-button" onclick="selectOption('yes')">Yes, Aditi ❤️</button> <!-- Updated Yes button -->
+                <button id="no-button" onclick="selectOption('no')">No</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* style.css */
+        body {
+            font-family: Arial, sans-serif; 
+            text-align: center;
+            margin: 0;
+            background-color: #FADADD;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #image-container {
+            /* This container will hold the images */
+        }
+
+        #question {
+            font-family: 'Sacramento', cursive;
+            font-size: 52px;
+        }
+
+        #options {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 26px;
+            font-family: 'Sacramento', cursive;
+            background-color: #FB607F;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        // Function to handle button click events
+        function selectOption(option) {
+            if (option === 'yes') {
+                flashRainbowColors(function() {
+                    // Show names message after clicking Yes
+                    document.getElementById('question').innerText = 'Aditya ❤️ Aditi! 💖';
+                    displayCatHeart(); // Display cat-heart.gif
+                });
+            } else if (option === 'no') {
+                document.getElementById('no-button').innerText = 'You sure?';
+                var yesButton = document.getElementById('yes-button');
+                var currentFontSize = window.getComputedStyle(yesButton).getPropertyValue('font-size');
+                var newSize = parseFloat(currentFontSize) * 2;
+                yesButton.style.fontSize = newSize + 'px';
+            } else {
+                alert('Invalid option!');
+            }
+        }
+
+        // Function to flash rainbow colors
+        function flashRainbowColors(callback) {
+            var colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+            var i = 0;
+            var interval = setInterval(function() {
+                document.body.style.backgroundColor = colors[i];
+                i = (i + 1) % colors.length;
+            }, 200);
+            setTimeout(function() {
+                clearInterval(interval);
+                document.body.style.backgroundColor = '';
+                if (callback) callback();
+            }, 2000);
+        }
+
+        // Function to display cat.gif initially
+        function displayCat() {
+            var imageContainer = document.getElementById('image-container');
+            var catImage = new Image();
+            catImage.src = 'cat.gif';
+            catImage.alt = 'Cat';
+            catImage.onload = function() {
+                imageContainer.appendChild(catImage);
+            };
+        }
+
+        // Function to display cat-heart.gif
+        function displayCatHeart() {
+            var imageContainer = document.getElementById('image-container');
+            imageContainer.innerHTML = '';
+            var catHeartImage = new Image();
+            catHeartImage.src = 'cat-heart.gif';
+            catHeartImage.alt = 'Cat Heart';
+            catHeartImage.onload = function() {
+                imageContainer.appendChild(catHeartImage);
+                document.getElementById('options').style.display = 'none';
+            };
+        }
+
+        // Display cat.gif initially
+        displayCat();
+    </script>
+</body>
+</html>
